@@ -557,7 +557,8 @@ const dayLabel=k=>{const[,m,d]=k.split('-').map(Number);return `${m}월 ${d}일`
 function renderCal(){
   const box=document.getElementById('calbox');if(!box)return;
   const first=new Date(calY,calM,1).getDay(),days=new Date(calY,calM+1,0).getDate(),td=today();
-  const now=new Date(),isCur=calY===now.getFullYear()&&calM===now.getMonth();
+  const now=new Date(),ahead=(calY*12+calM)-(now.getFullYear()*12+now.getMonth());
+  const isCur=!preview&&ahead>=1; // 다음 달까지는 미리 볼 수 있고, 보호자 미리보기에서는 제한 없음
   let done=0,cells='';
   for(let i=0;i<first;i++)cells+='<div class="d empty"></div>';
   for(let d=1;d<=days;d++){
